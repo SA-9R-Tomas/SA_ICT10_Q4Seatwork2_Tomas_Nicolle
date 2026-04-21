@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grade 10 Classmates System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-image: url(https://i.pinimg.com/736x/9f/45/86/9f4586b48275d45a341f31dfbdf5c914.jpg);
+            text-align: center;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+            background-image: url(https://i.pinimg.com/1200x/67/2d/2e/672d2eac24964b6fad293091cb7336a1.jpg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            width: 45%;
+            margin: 5px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background-color: #e04ab3;
+        }
+
+        .show-btn {
+            background-color: #356bcf;
+        }
+
+        .list {
+            text-align: left;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Grade 10 Classmates System</h2>
+        <p>Add and view your classmates easily</p>
+
+        <input type="text" id="name" placeholder="Enter classmate name"><br>
+        <input type="text" id="section" placeholder="Enter section"><br>
+        <input type="text" id="subject" placeholder="Enter favorite subject"><br>
+
+        <button class="add-btn" onclick="addClassmate()">Add Classmate</button>
+        <button class="show-btn" onclick="showClassmates()">Show List</button>
+
+        <div class="list" id="output">
+            <h3>Classmate List: </h3>
+        </div>
+    </div>
+
+    <script>
+        // Class definition
+        class Classmate {
+            constructor(name, section, favorite_subject) {
+                this.name = name;
+                this.section = section;
+                this.favorite_subject = favorite_subject;
+            }
+
+            introduce() {
+                return "Hello! My name is " + this.name +
+                       ". I am from section " + this.section +
+                       " and my favorite subject is " + this.favorite_subject + ".";
+            }
+        }
+
+        // Your classmates (FINAL)
+        let classmates = [
+            new Classmate("Sarveen", "ICT 10-A", "Math"),
+            new Classmate("Enya", "ICT 10-A", "English"),
+            new Classmate("Sasha", "ICT 10-B", "Science"),
+            new Classmate("Railey", "ICT 10-C", "ICT"),
+            new Classmate("Calev", "ICT 10-D", "History")
+        ];
+
+        // Add classmate
+        function addClassmate() {
+            let name = document.getElementById("name").value;
+            let section = document.getElementById("section").value;
+            let subject = document.getElementById("subject").value;
+
+            if (name === "" || section === "" || subject === "") {
+                alert("Please fill out all fields!");
+                return;
+            }
+
+            let newStudent = new Classmate(name, section, subject);
+            classmates.push(newStudent);
+
+            alert("Classmate added successfully!");
+
+            // Clear inputs
+            document.getElementById("name").value = "";
+            document.getElementById("section").value = "";
+            document.getElementById("subject").value = "";
+        }
+
+        // Show classmates
+        function showClassmates() {
+            let output = document.getElementById("output");
+            output.innerHTML = "<h3>📋 Classmate List</h3>";
+
+            for (let i = 0; i < classmates.length; i++) {
+                output.innerHTML += "<p>" + classmates[i].introduce() + "</p>";
+            }
+        }
+    </script>
+
+</body>
+</html>
